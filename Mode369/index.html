@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0A0A0F">
+<title>MODE 369</title>
+<style>
+:root{--bg:#0A0A0F;--surface:#14141C;--surface2:#1C1C28;--border:#262634;--ivory:#F4EFE6;--muted:#8B8B9A;--violet:#7C5CFF;--violet-soft:#262046;--success:#3DDC97;--warn:#FFB86B;--danger:#FF6B6B}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ivory);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial;font-size:15px;line-height:1.5;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;font-size:inherit}
+input,textarea,select{font-family:inherit;font-size:inherit}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+#app{max-width:520px;margin:0 auto;min-height:100vh;position:relative}
+.btn{display:inline-flex;align-items:center;justify-content:center;width:100%;padding:14px 20px;border-radius:12px;background:var(--violet);color:white;font-weight:600;font-size:15px;transition:all .15s}
+.btn:hover{background:#6B4BEE}.btn:active{transform:scale(.98)}
+.btn.secondary{background:var(--surface2);color:var(--ivory);border:1px solid var(--border)}
+.btn.secondary:hover{background:#232333}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
+.btn.ghost:hover{color:var(--ivory);border-color:#383848}
+.btn.small{padding:8px 14px;font-size:13px;width:auto;border-radius:8px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px}
+.card.soft{background:var(--surface2)}
+.card-label{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:8px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.input{width:100%;padding:13px 14px;border-radius:12px;background:var(--surface2);border:1px solid var(--border);color:var(--ivory);font-size:15px}
+.input:focus{outline:none;border-color:var(--violet)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.pill{padding:8px 14px;border-radius:20px;background:var(--surface2);border:1px solid var(--border);font-size:13px;color:var(--muted);cursor:pointer;transition:all .15s}
+.pill.active{background:var(--violet-soft);color:var(--ivory);border-color:var(--violet)}
+.app-header{display:flex;align-items:center;justify-content:space-between;padding:20px 20px 12px}
+.brand{font-weight:800;font-size:18px;letter-spacing:.3px}.brand span{color:var(--violet)}
+.brand small{display:block;font-size:10px;font-weight:400;color:var(--muted);letter-spacing:1.5px;margin-top:2px}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--violet-soft);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--violet);font-weight:700}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:rgba(20,20,28,.92);backdrop-filter:blur(16px);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 0 16px;z-index:50}
+.nav-item{flex:1;text-align:center;color:var(--muted);font-size:11px;padding:4px 0;transition:color .15s}
+.nav-item .ico{display:block;font-size:18px;margin-bottom:2px}
+.nav-item.active{color:var(--violet)}
+main{padding:0 20px 100px}
+.ring-wrap{display:flex;justify-content:center;margin:10px 0}
+.ring{position:relative;width:140px;height:140px}.ring svg{transform:rotate(-90deg)}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-pct{font-size:26px;font-weight:800}
+.ring-label{font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;background:var(--surface2);margin-bottom:8px;cursor:pointer;transition:background .15s;width:100%;text-align:left}
+.mission:hover{background:#232333}.mission.done{background:rgba(61,220,151,.08)}
+.mission .check{width:22px;height:22px;border-radius:6px;border:2px solid var(--border);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:12px;color:transparent;transition:all .15s}
+.mission.done .check{background:var(--success);border-color:var(--success);color:var(--bg)}
+.mission .title{font-size:14px;font-weight:500}
+.mission.done .title{text-decoration:line-through;color:var(--muted)}
+.mission .meta{font-size:11px;color:var(--muted);margin-top:2px}
+.chat-log{display:flex;flex-direction:column;gap:10px;padding:16px 0}
+.msg{max-width:85%;padding:11px 14px;border-radius:14px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word;animation:msgIn .25s ease}
+@keyframes msgIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.msg.ai{background:var(--surface2);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.user{background:var(--violet);color:white;align-self:flex-end;border-bottom-right-radius:4px}
+.msg strong{font-weight:700}
+#toast-root{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);z-index:200;pointer-events:none}
+.toast{background:var(--surface2);border:1px solid var(--border);padding:12px 18px;border-radius:10px;font-size:13px;box-shadow:0 8px 30px rgba(0,0,0,.4);animation:toastIn .25s ease}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.ritual-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.ritual-tile{background:var(--surface2);border-radius:12px;padding:14px 8px;text-align:center}
+.ritual-tile .lbl{font-size:10px;color:var(--muted);text-transform:capitalize;margin-bottom:4px}
+.ritual-tile .count{font-size:22px;font-weight:800;color:var(--violet)}
+.ritual-tile .count small{font-size:12px;color:var(--muted)}
+.ritual-tile .tap{margin-top:6px;font-size:11px;background:var(--violet);color:white;border-radius:6px;padding:4px 10px}
+.welcome{min-height:100vh;display:flex;flex-direction:column;padding:60px 24px 32px;position:relative;overflow:hidden}
+.welcome::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:500px;height:500px;background:radial-gradient(circle,rgba(124,92,255,.18),transparent 70%);pointer-events:none}
+.welcome-hero{text-align:center;position:relative;z-index:1}
+.welcome-title{font-size:32px;font-weight:800;letter-spacing:.3px;margin-bottom:6px}
+.welcome-title span{color:var(--violet)}
+.welcome-tag{font-size:11px;letter-spacing:2.5px;color:var(--muted);text-transform:uppercase;margin-bottom:40px}
+.welcome-symbol{font-size:48px;margin:30px 0;background:linear-gradient(135deg,var(--violet),#B89CFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome-headline{font-size:22px;font-weight:700;line-height:1.3;margin-bottom:12px}
+.welcome-sub{font-size:14px;color:var(--muted);line-height:1.6;max-width:320px;margin:0 auto}
+.welcome-actions{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:40px}
+.welcome-terms{font-size:11px;color:var(--muted);text-align:center;margin-top:12px}
+.onboard-wrap{min-height:100vh;padding:32px 20px}
+.step-dots{display:flex;justify-content:center;gap:6px;margin-bottom:28px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--border);transition:background .2s}
+.dot.active{background:var(--violet)}
+.profile-row{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.profile-avatar{width:52px;height:52px;border-radius:50%;background:var(--violet-soft);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--violet);font-weight:800;font-size:22px}
+.progress-bar{height:6px;background:var(--border);border-radius:4px;overflow:hidden;margin-top:8px}
+.progress-fill{height:100%;background:var(--violet);border-radius:4px;transition:width .4s ease}
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:80px;margin-top:8px}
+.bar-wrap{flex:1;text-align:center}
+.bar{background:var(--violet);border-radius:4px 4px 0 0;transition:height .3s ease}
+.bar-label{font-size:10px;color:var(--muted);margin-top:4px}
+.center{text-align:center}.muted{color:var(--muted)}.small{font-size:12px}
+.mt{margin-top:14px}.mt-8{margin-top:8px}.mb{margin-bottom:14px}.mb-8{margin-bottom:8px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.divider{height:1px;background:var(--border);margin:14px 0}
+.tag{display:inline-block;padding:3px 9px;border-radius:20px;font-size:10px;text-transform:uppercase;letter-spacing:1px;background:var(--violet-soft);color:var(--ivory)}
+.tag.green{background:rgba(61,220,151,.15);color:var(--success)}
+.empty{padding:20px 0;text-align:center}
+.loading{display:flex;justify-content:center;align-items:center;height:100vh;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast-root"></div>
+<script>
+const SESSION_KEY='mode369_session_v1';
+const USER_KEY=e=>'mode369_user_v1_'+e;
+const TIMEZONES=['Asia/Dubai','Europe/London','America/New_York','America/Los_Angeles','Asia/Singapore','Australia/Sydney'];
+const CATEGORIES=['Business','Health','Wealth','Relationships','Impact'];
+const TONES=['direct','warm','analytical'];
+let state=null,currentScreen='welcome',onboarding=null;
+const uid=()=>Math.random().toString(36).slice(2,10);
+const today=()=>new Date().toISOString().slice(0,10);
+const addDays=(s,n)=>{const d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mdBold=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+const fmtDate=d=>{if(!d)return'—';const dt=new Date(d+'T00:00:00');return dt.toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+function save(){try{if(state&&state.profile&&state.profile.email)localStorage.setItem(USER_KEY(state.profile.email),JSON.stringify(state))}catch(e){console.error(e)}}
+function loadFor(e){try{const r=localStorage.getItem(USER_KEY(e));return r?JSON.parse(r):null}catch{return null}}
+function getSession(){try{return localStorage.getItem(SESSION_KEY)}catch{return null}}
+function setSession(e){try{localStorage.setItem(SESSION_KEY,e)}catch{}}
+function clearSession(){try{localStorage.removeItem(SESSION_KEY)}catch{}}
+let toastTimeout=null;
+function toast(t){const r=document.getElementById('toast-root');if(!r)return;r.innerHTML='<div class="toast">'+esc(t)+'</div>';clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>r.innerHTML='',2400)}
+function nextAction(){if(!state)return null;return state.actions.find(a=>a.status==='pending'&&a.scheduledDate<=today())||null}
+function calculateStreak(){if(!state)return 0;let count=0;let d=new Date();const tk=d.toISOString().slice(0,10);const tr=state.rituals[tk];const td=tr&&(tr.morning.done+tr.afternoon.done+tr.evening.done)>=18;if(!td)d.setDate(d.getDate()-1);while(count<365){const k=d.toISOString().slice(0,10);const r=state.rituals[k];if(!r)break;if((r.morning.done+r.afternoon.done+r.evening.done)>=18){count++;d.setDate(d.getDate()-1)}else break}return count}
+function generateCoachReply(msg){
+  if(!state||!state.goals[0]||!state.conversations[0])return{type:'text',text:'Something went wrong. Refresh the page.'};
+  const conv=state.conversations[0],goal=state.goals[0],stage=conv.stage;
+  const userTurns=conv.messages.filter(m=>m.role==='user').length;
+  const lower=(msg||'').toLowerCase().trim();
+  const explicitAsk=/(propose|generate|build|create).*(plan|roadmap)/i.test(lower)||/^(let's go|do it|go ahead|i'm ready|ready for plan|proceed)$/i.test(lower);
+  if(stage==='clarify'){
+    if(explicitAsk||userTurns>=2)return{type:'roadmap',roadmap:generateRoadmap(goal)};
+    if(userTurns===0)return{type:'text',text:`Hi — I'm your MODE 369 coach. Your goal: **${goal.title}**.\n\nBefore I build your roadmap, I need to understand your starting point.\n\n**Where are you on this today?** Beginner, some experience, or already started?`};
+    if(userTurns===1)return{type:'text',text:`Good. One more: **what does success look like, in concrete terms?**\n\nA number, a date, or a specific outcome we could look back on and say "done."`};
+  }
+  if(stage==='propose')return{type:'text',text:`Your roadmap is ready. Open the **Goals** tab to approve it, or reply "**regenerate**" for a different angle.`};
+  if(/focus|today|next|what should/.test(lower)){const n=nextAction();return{type:'text',text:n?`Today's highest-impact action:\n\n**${esc(n.title)}** (${n.effortMinutes||15} min)\n\nDo that first.`:`You're all caught up for today. Rest is part of the plan.`}}
+  if(/stuck|block|hard|difficult|can't|cant|struggling|overwhelm|too much|lighten/.test(lower)){
+    if(/overwhelm|too much|lighten/.test(lower)){const p=state.actions.filter(a=>a.status==='pending'&&a.scheduledDate<=today());if(p.length>1){const l=p[p.length-1];l.scheduledDate=addDays(today(),2);save();return{type:'text',text:`Done — I moved "${esc(l.title)}" to **${fmtDate(l.scheduledDate)}** so today stays focused.\n\nRemaining priority: **${esc(p[0].title)}**.`}}}
+    return{type:'text',text:`Let's get specific. Which is it?\n\n**1.** I don't know the next step\n**2.** I know but it feels too big\n**3.** I'm waiting on someone else\n\nReply with a number.`}
+  }
+  if(/progress|how.*doing|review|status/.test(lower)){const d=state.actions.filter(a=>a.status==='done').length,t=state.actions.length,md=state.milestones.filter(m=>m.status==='done').length,n=nextAction();return{type:'text',text:`Where you are:\n\n• **${d}/${t}** actions complete\n• **${md}** milestones reached\n• **${calculateStreak()}**-day ritual streak\n\nNext: **${esc(n?n.title:'rest')}**.`}}
+  if(/thank|thanks/.test(lower))return{type:'text',text:`You're welcome. Keep the next step small and real.`};
+  if(/affirmation|mantra/.test(lower))return{type:'text',text:`Here's one tied to your goal:\n\n**"I am building momentum, one honest step at a time."**\n\nPair it with today's action.`};
+  if(/regenerate|different|another/.test(lower))return{type:'roadmap',roadmap:generateRoadmap(goal)};
+  return{type:'text',text:`Tell me more — is this something you can start today, something that needs more info, or something that depends on someone else?\n\nI'll turn your answer into a concrete next step.`}
+}
+function generateRoadmap(goal){
+  const title=(goal.title||'').toLowerCase(),cat=goal.category;let base=[];
+  if(cat==='Business'||/business|launch|startup|company|product|founder|entrepreneur/.test(title)){
+    base=[{title:'Clarify the problem & customer',why:'Get specific on who you help and how.',actions:['Write a one-paragraph definition of your customer\'s problem','List 5 potential customers and what they struggle with']},{title:'Define your offer',why:'Clarity on what you sell makes everything easier.',actions:['Draft your offer in one sentence','List 3 reasons someone would choose it']},{title:'Build the smallest version',why:'Ship something real, not perfect.',actions:['Outline the smallest shippable version','Build or draft v1']},{title:'Get first real feedback',why:'Reality beats assumptions.',actions:['Reach out to 3 potential users','Run one conversation and capture notes']},{title:'Launch & review',why:'Ship. Then learn.',actions:['Write a simple launch checklist','Ship and announce','Write a retrospective']}];
+  }else if(cat==='Health'||/fit|health|weight|run|gym|marathon|sleep|energy/.test(title)){
+    base=[{title:'Establish baseline',why:'Measure before you change.',actions:['Record current stats (weight, sleep, energy)','Pick a weekly check-in day']},{title:'Build a sustainable routine',why:'Consistency beats intensity.',actions:['Choose 3 repeatable weekly sessions','Schedule them in your calendar']},{title:'Track for 2 weeks',why:'Data beats guesswork.',actions:['Log daily for 14 days','Note one win and one friction point']},{title:'Adjust and extend',why:'Refine what works.',actions:['Tweak routine based on data','Set next 4-week target']},{title:'Review & celebrate',why:'Progress deserves recognition.',actions:['Compare baseline to now','Write 3 things that improved']}];
+  }else if(cat==='Wealth'||/money|save|invest|income|revenue|financial/.test(title)){
+    base=[{title:'Map current financial picture',why:"You can't improve what you can't see.",actions:['List all income sources','List all recurring expenses']},{title:'Set target & timeline',why:'Clarity drives action.',actions:['Define your number','Set a realistic monthly pace']},{title:'Identify 2 levers',why:'Increase or decrease.',actions:['Choose one income lever','Choose one expense lever']},{title:'Execute for 30 days',why:'Consistency compounds.',actions:['Track weekly progress','Note what worked']},{title:'Review & adjust',why:'Iterate on evidence.',actions:['Compare to target','Set next 30-day plan']}];
+  }else if(cat==='Relationships'){
+    base=[{title:'Name what matters',why:'Clarity first.',actions:['Write what "better" looks like','List one specific change you want']},{title:'Take one small step',why:'Small moves are safe moves.',actions:['Reach out to one person this week','Plan one meaningful conversation']},{title:'Build a rhythm',why:'Consistency builds depth.',actions:['Block one recurring time per week','Protect that time']},{title:'Reflect honestly',why:'Growth needs feedback.',actions:['Note what shifted','Ask for honest input']},{title:'Extend & deepen',why:"Add what's working.",actions:['Add one new connection','Re-engage one dormant one']}];
+  }else{
+    base=[{title:'Get clear on the outcome',why:'Define what "done" looks like.',actions:['Write your definition of success','Set a specific target date']},{title:'Map your starting point',why:'Know where you are.',actions:['List what you already have','Identify the biggest gap']},{title:'Pick the first real step',why:'One move beats ten plans.',actions:['Choose one action for this week','Block time for it']},{title:'Take 3 focused actions',why:'Momentum builds confidence.',actions:['Setup or research','Outreach or build','Review']},{title:'Review & extend',why:'Learn, then continue.',actions:['Note what worked','Set next 2-week focus']}];
+  }
+  const start=goal.createdAt||today(),deadline=goal.deadline||addDays(start,90);
+  const totalDays=Math.max(30,Math.round((new Date(deadline)-new Date(start))/86400000));
+  const per=Math.round(totalDays/base.length);
+  const milestones=base.map((m,i)=>({title:m.title,target_date:addDays(start,Math.min(per*(i+1),totalDays)),why:m.why,actions:m.actions.map(a=>({title:a,effort_minutes:20}))}));
+  return{goal_summary:goal.title,assumptions:['You can protect the stated time most days','The plan can adapt as you learn'],milestones};
+}
+function renderHeader(){const i=(state&&state.profile&&state.profile.name||'A')[0].toUpperCase();return`<div class="app-header"><div class="brand">MODE <span>369</span><small>BUILD WITH INTENTION</small></div><div class="avatar">${i}</div></div>`}
+function renderBottomNav(active){const items=[['home','Home','◈'],['coach','Coach','✦'],['goals','Goals','◎'],['progress','Progress','▤'],['profile','Profile','☺']];return`<nav class="bottom-nav">${items.map(([k,l,i])=>`<button class="nav-item ${active===k?'active':''}" data-action="nav" data-screen="${k}"><span class="ico">${i}</span>${l}</button>`).join('')}</nav>`}
+function ringSVG(pct){const r=60,c=2*Math.PI*r,off=c-(Math.max(0,Math.min(100,pct))/100)*c;return`<div class="ring-wrap"><div class="ring"><svg width="140" height="140" viewBox="0 0 140 140"><circle cx="70" cy="70" r="${r}" stroke="#262634" stroke-width="10" fill="none"/><circle cx="70" cy="70" r="${r}" stroke="#7C5CFF" stroke-width="10" fill="none" stroke-dasharray="${c}" stroke-dashoffset="${off}" stroke-linecap="round" style="transition:stroke-dashoffset .5s"/></svg><div class="ring-center"><div class="ring-pct">${Math.round(pct)}%</div><div class="ring-label">Today</div></div></div></div>`}
+function renderWelcome(){return`<div class="welcome"><div class="welcome-hero"><div class="welcome-title">MODE <span>369</span></div><div class="welcome-tag">Your AI · Your goals · Your next move</div><div class="welcome-symbol">✦</div><h2 class="welcome-headline">Turn ambition into daily progress</h2><p class="welcome-sub">Your AI achievement coach clarifies your goal, builds a realistic roadmap, and keeps you moving.</p></div><div class="welcome-actions"><button class="btn" data-action="go-signup">Create account</button><button class="btn ghost" data-action="go-signin">Sign in</button><p class="welcome-terms">By continuing you agree to the Terms &amp; Privacy Policy.</p></div></div>`}
+function renderSignup(){return`<div class="onboard-wrap"><button class="btn ghost small" data-action="go-welcome" style="margin-bottom:24px">← Back</button><h1 style="font-size:24px;font-weight:800;margin-bottom:6px">Create your account</h1><p class="muted small" style="margin-bottom:28px">Email and a name. That's it.</p><form id="signup-form"><div class="field"><label>Your name</label><input class="input" type="text" id="signup-name" placeholder="e.g. Alex" required></div><div class="field"><label>Email</label><input class="input" type="email" id="signup-email" placeholder="you@example.com" required></div><button type="submit" class="btn" style="margin-top:8px">Create account</button></form></div>`}
+function renderSignin(){return`<div class="onboard-wrap"><button class="btn ghost small" data-action="go-welcome" style="margin-bottom:24px">← Back</button><h1 style="font-size:24px;font-weight:800;margin-bottom:6px">Welcome back</h1><p class="muted small" style="margin-bottom:28px">Enter the email you used.</p><form id="signin-form"><div class="field"><label>Email</label><input class="input" type="email" id="signin-email" placeholder="you@example.com" required></div><button type="submit" class="btn" style="margin-top:8px">Sign in</button></form></div>`}
+function renderOnboarding(){const o=onboarding;const dots=[1,2,3].map(n=>`<div class="dot ${o.step>=n?'active':''}"></div>`).join('');let body='';
+  if(o.step===1){body=`<h1 style="font-size:24px;font-weight:800;margin-bottom:6px">Let's get to know you</h1><p class="muted small mb">Everything stays on this device.</p><form id="ob-step1"><div class="field"><label>What should we call you?</label><input class="input" id="ob-name" value="${esc(o.name)}" placeholder="e.g. Alex"></div><div class="field"><label>Timezone</label><select class="input" id="ob-timezone">${TIMEZONES.map(t=>`<option value="${t}" ${o.timezone===t?'selected':''}>${t}</option>`).join('')}</select></div><div class="field"><label>Coaching tone</label><div class="pills">${TONES.map(t=>`<button type="button" class="pill ${o.tone===t?'active':''}" data-tone="${t}">${t}</button>`).join('')}</div></div><button type="submit" class="btn mt">Continue</button></form>`}
+  else if(o.step===2){body=`<h1 style="font-size:24px;font-weight:800;margin-bottom:6px">Your first goal</h1><p class="muted small mb">One goal. We'll build the plan together.</p><form id="ob-step2"><div class="field"><label>What do you want to achieve?</label><textarea class="input" id="ob-goal" rows="3" placeholder="e.g. Launch my first online business in six months">${esc(o.goal)}</textarea></div><div class="field"><label>Category</label><div class="pills">${CATEGORIES.map(c=>`<button type="button" class="pill ${o.category===c?'active':''}" data-cat="${c}">${c}</button>`).join('')}</div></div><div class="field"><label>Target deadline</label><input class="input" type="date" id="ob-deadline" value="${esc(o.deadline)}"></div><div class="field"><label>Time per day</label><select class="input" id="ob-minutes"><option value="15" ${o.minutes===15?'selected':''}>~15 minutes</option><option value="30" ${o.minutes===30?'selected':''}>~30 minutes</option><option value="60" ${o.minutes===60?'selected':''}>~1 hour</option><option value="120" ${o.minutes===120?'selected':''}>2+ hours</option></select></div><div class="row mt"><button type="button" class="btn ghost" data-action="ob-back">Back</button><button type="submit" class="btn">Continue</button></div></form>`}
+  else{body=`<h1 style="font-size:24px;font-weight:800;margin-bottom:6px">Ready to meet your coach</h1><p class="muted small mb">Your coach will ask a couple of questions, then propose a plan.</p><div class="card soft mb"><div class="card-label">Your goal</div><p style="font-size:15px;line-height:1.5">${esc(o.goal)}</p><div class="divider"></div><p class="small muted">${esc(o.category)} · ${esc(o.deadline||'open')} · ~${o.minutes} min/day</p></div><div class="row"><button type="button" class="btn ghost" data-action="ob-back">Back</button><button type="button" class="btn" data-action="ob-finish">Start →</button></div>`}
+  return`<div class="onboard-wrap"><div class="step-dots">${dots}</div>${body}</div>`}
+function renderHome(){if(!state||!state.goals[0])return'<div class="loading">Loading…</div>';const goal=state.goals[0];const ta=state.actions.filter(a=>a.goalId===goal.id&&a.scheduledDate<=today());const done=ta.filter(a=>a.status==='done').length;const total=ta.length;const pct=total?Math.round(done/total*100):0;const next=ta.find(a=>a.status==='pending');const ms=state.milestones.filter(m=>m.goalId===goal.id);const msDone=ms.filter(m=>m.status==='done').length;const ritual=state.rituals[today()]||{morning:{done:0,target:3},afternoon:{done:0,target:6},evening:{done:0,target:9}};const ritualPct=Math.round((ritual.morning.done+ritual.afternoon.done+ritual.evening.done)/18*100);
+  return`${renderHeader()}<main><div class="card"><div class="card-label">Today's focus</div><h3 style="font-size:17px;font-weight:700;line-height:1.3;margin-bottom:2px">${esc(goal.title)}</h3><p class="small muted">${esc(goal.category)} · deadline ${esc(goal.deadline||'open')}</p>${ringSVG(pct)}<div class="center small muted" style="margin-top:4px">${done} of ${total} actions complete</div></div><div class="card"><div class="card-label">Next mission</div>${next?`<button class="mission" data-action="toggle-action" data-id="${next.id}"><span class="check">✓</span><span style="flex:1"><span class="title" style="display:block">${esc(next.title)}</span><span class="meta" style="display:block">${next.effortMinutes||15} min · ${next.scheduledDate===today()?'today':fmtDate(next.scheduledDate)}</span></span></button>`:`<div class="empty small muted">${total===0?'No actions scheduled yet.':`All caught up. 🎉`}</div>`}<button class="btn ghost small mt" data-action="go-goals" style="width:100%">View all missions</button></div><div class="card"><div class="card-label">3-6-9 ritual</div><div class="ritual-grid">${['morning','afternoon','evening'].map(t=>{const r=ritual[t];return`<div class="ritual-tile"><div class="lbl">${t}</div><div class="count">${r.done}<small>/${r.target}</small></div><button class="tap" data-action="tap-ritual" data-phase="${t}">+1</button></div>`}).join('')}</div><div class="center small muted mt">${ritualPct}% of today's ritual</div></div><div class="card"><div class="card-label">Ask your coach</div><button class="btn" data-action="go-coach">Open coach →</button></div><div class="card"><div class="card-label">Milestones</div><p class="small mb-8">${msDone} of ${ms.length} reached</p><div class="progress-bar"><div class="progress-fill" style="width:${ms.length?msDone/ms.length*100:0}%"></div></div></div></main>${renderBottomNav('home')}`}
+function renderCoach(){if(!state||!state.conversations[0])return'<div class="loading">Loading…</div>';const conv=state.conversations[0];
+  return`${renderHeader()}<main style="padding-bottom:200px"><div class="card" style="padding:12px 16px;margin-bottom:0"><div class="card-label" style="margin-bottom:2px">AI Coach</div><p class="small muted" style="margin:0">Stage: ${esc(conv.stage)}</p></div><div class="chat-log" id="chat-log">${conv.messages.map(m=>`<div class="msg ${m.role==='ai'?'ai':'user'}">${mdBold(m.content)}</div>`).join('')}</div><div style="position:fixed;bottom:72px;left:50%;transform:translateX(-50%);width:100%;max-width:520px;padding:12px 20px;background:var(--bg);border-top:1px solid var(--border)"><div class="pills" style="margin-bottom:8px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px">${['Focus today','I\'m stuck','Review progress','Lighten my load'].map(p=>`<button class="pill" data-action="quick-ask" data-msg="${esc(p)}" style="white-space:nowrap">${esc(p)}</button>`).join('')}</div><form id="coach-form" style="display:flex;gap:8px"><input class="input" id="chat-input" placeholder="Type a message…" style="flex:1"><button type="submit" class="btn" style="width:auto;padding:12px 20px">Send</button></form></div></main>${renderBottomNav('coach')}`}
+function renderRoadmap(){const p=state.pendingRoadmap;if(!p)return`${renderHeader()}<main><div class="card center"><p class="small muted mb">No pending roadmap.</p><button class="btn" data-action="nav" data-screen="coach">Open coach →</button></div></main>${renderBottomNav('goals')}`;
+  return`${renderHeader()}<main><h1 style="font-size:22px;font-weight:800;margin-bottom:4px">Review your roadmap</h1><p class="small muted mb">Edit anything before approving.</p><div class="card soft"><div class="card-label">Goal summary</div><p style="font-size:14px;line-height:1.5">${esc(p.goal_summary)}</p></div>${p.assumptions&&p.assumptions.length?`<div class="card soft"><div class="card-label">Assumptions</div><ul style="padding-left:18px;font-size:13px;color:var(--muted);line-height:1.6">${p.assumptions.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>`:''}${p.milestones.map((m,mi)=>`<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px"><div><div class="card-label" style="margin-bottom:2px">Milestone ${mi+1} · ${fmtDate(m.target_date)}</div><h4 style="font-size:14px;font-weight:700">${esc(m.title)}</h4>${m.why?`<p class="small muted" style="margin-top:2px">${esc(m.why)}</p>`:''}</div><button class="btn ghost small" data-action="remove-milestone" data-index="${mi}">Remove</button></div><div style="margin-top:8px">${m.actions.map((a,ai)=>`<div class="mission" style="cursor:default"><span class="check" style="border-color:var(--border)"></span><span style="flex:1"><span class="title" style="display:block">${esc(a.title)}</span><span class="meta" style="display:block">${a.effort_minutes} min</span></span><button class="small muted" data-action="remove-action" data-mi="${mi}" data-ai="${ai}" style="padding:0 4px">✕</button></div>`).join('')}</div></div>`).join('')}<div class="row mb"><button class="btn ghost" data-action="reject-roadmap">Ask coach to revise</button><button class="btn" data-action="approve-roadmap">Approve plan</button></div></main>${renderBottomNav('goals')}`}
+function renderGoals(){if(!state||!state.goals[0])return'<div class="loading">Loading…</div>';const goal=state.goals[0];const ms=state.milestones.filter(m=>m.goalId===goal.id);
+  if(ms.length===0)return`${renderHeader()}<main><div class="card center"><p class="small muted mb">Your roadmap hasn't been approved yet.</p><button class="btn" data-action="nav" data-screen="coach">Open coach →</button></div></main>${renderBottomNav('goals')}`;
+  return`${renderHeader()}<main><div class="card"><div class="card-label">Active goal</div><h3 style="font-size:16px;font-weight:700;line-height:1.3">${esc(goal.title)}</h3><p class="small muted" style="margin-top:4px">${esc(goal.category)} · ${esc(goal.deadline||'open')} · ~${goal.minutesPerDay} min/day</p></div>${ms.map(m=>{const actions=state.actions.filter(a=>a.milestoneId===m.id);const done=actions.filter(a=>a.status==='done').length;return`<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px"><div><span class="tag ${m.status==='done'?'green':''}">${m.status==='done'?'Done':'Milestone'}</span><h4 style="font-size:14px;font-weight:700;margin-top:6px">${esc(m.title)}</h4><p class="small muted">by ${fmtDate(m.dueDate)}</p></div><button class="btn ghost small" data-action="toggle-milestone" data-id="${m.id}">${m.status==='done'?'Undo':'Mark done'}</button></div><div class="divider"></div>${actions.map(a=>`<button class="mission ${a.status==='done'?'done':''}" data-action="toggle-action" data-id="${a.id}"><span class="check">✓</span><span style="flex:1"><span class="title" style="display:block">${esc(a.title)}</span><span class="meta" style="display:block">${a.effortMinutes||15} min · ${fmtDate(a.scheduledDate)}</span></span></button>`).join('')}<div class="small muted" style="margin-top:6px">${done}/${actions.length} complete</div></div>`}).join('')}<button class="btn ghost mb" data-action="nav" data-screen="coach">Ask coach to adjust plan</button></main>${renderBottomNav('goals')}`}
+function renderProgress(){if(!state||!state.goals[0])return'<div class="loading">Loading…</div>';const goal=state.goals[0];const ms=state.milestones.filter(m=>m.goalId===goal.id);const msDone=ms.filter(m=>m.status==='done').length;const actions=state.actions.filter(a=>a.goalId===goal.id);const actionsDone=actions.filter(a=>a.status==='done').length;const streak=calculateStreak();const last7=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=d.toISOString().slice(0,10);const c=actions.filter(a=>a.status==='done'&&a.completedAt&&a.completedAt.slice(0,10)===k).length;last7.push({key:k,label:k.slice(5),count:c})}const maxC=Math.max(1,...last7.map(d=>d.count));
+  return`${renderHeader()}<main><div class="card"><div class="card-label">Meaningful progress</div><h3 style="font-size:17px;font-weight:700">${msDone} of ${ms.length} milestones</h3><p class="small muted">${actionsDone} of ${actions.length} actions completed</p><div class="progress-bar"><div class="progress-fill" style="width:${ms.length?msDone/ms.length*100:0}%"></div></div></div><div class="card"><div class="card-label">Last 7 days — actions completed</div><div class="bar-chart">${last7.map(d=>`<div class="bar-wrap"><div class="bar" style="height:${Math.max(6,d.count/maxC*72)}px"></div><div class="bar-label">${d.label}</div></div>`).join('')}</div></div><div class="card"><div class="card-label">Ritual streak</div><h3 style="font-size:24px;font-weight:800;color:var(--violet)">${streak} day${streak===1?'':'s'}</h3><p class="small muted" style="margin-top:4px">Complete all three 3-6-9 sessions to extend.</p></div><div class="card soft"><div class="card-label">North-star principle</div><p class="small muted">We measure meaningful goal progress — not streaks alone.</p></div></main>${renderBottomNav('progress')}`}
+function renderProfile(){const p=state.profile;const i=(p.name||'A')[0].toUpperCase();
+  return`${renderHeader()}<main><div class="card"><div class="profile-row"><div class="profile-avatar">${i}</div><div><h3 style="font-size:16px;font-weight:700">${esc(p.name)}</h3><p class="small muted">${esc(p.email)}</p></div></div></div><div class="card"><div class="card-label">Data & privacy</div><p class="small muted mb">Data stays in your browser only. Nothing leaves this device.</p><button class="btn secondary mb-8" data-action="export-data">Export my data (JSON)</button><button class="btn ghost" data-action="wipe-data" style="color:var(--danger);border-color:rgba(255,107,107,.3)">Delete account & data</button></div><div class="card"><button class="btn ghost" data-action="sign-out" style="width:100%">Sign out</button></div><div class="card soft"><div class="card-label">About</div><p class="small muted" style="line-height:1.6">MODE 369 is a practical AI goal coach. The 3-6-9 ritual is a habit cue — not a guarantee of outcomes. Not medical, legal, or financial advice.</p></div></main>${renderBottomNav('profile')}`}
+function render(){const app=document.getElementById('app');if(!app)return;let html='';try{switch(currentScreen){case'welcome':html=renderWelcome();break;case'signup':html=renderSignup();break;case'signin':html=renderSignin();break;case'onboarding':html=renderOnboarding();break;case'home':html=renderHome();break;case'coach':html=renderCoach();break;case'roadmap':html=renderRoadmap();break;case'goals':html=renderGoals();break;case'progress':html=renderProgress();break;case'profile':html=renderProfile();break;default:html=renderWelcome()}}catch(e){console.error(e);html='<div class="loading">Something went wrong. <button class="btn mt" onclick="location.reload()">Reload</button></div>'}app.innerHTML=html;afterRender()}
+function afterRender(){if(currentScreen==='coach'){const log=document.getElementById('chat-log');if(log)log.scrollTop=log.scrollHeight;const inp=document.getElementById('chat-input');if(inp)inp.focus()}}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-action]');
+  if(!t)return;
+  const a=t.dataset.action,id=t.dataset.id;
+  switch(a){
+    case'go-welcome':currentScreen='welcome';render();break;
+    case'go-signup':currentScreen='signup';render();break;
+    case'go-signin':currentScreen='signin';render();break;
+    case'go-coach':currentScreen='coach';render();break;
+    case'go-goals':currentScreen='goals';render();break;
+    case'nav':currentScreen=t.dataset.screen;render();break;
+    case'toggle-action':toggleAction(id);break;
+    case'toggle-milestone':toggleMilestone(id);break;
+    case'tap-ritual':tapRitual(t.dataset.phase);break;
+    case'quick-ask':sendCoachMessage(t.dataset.msg);break;
+    case'approve-roadmap':approveRoadmap();break;
+    case'reject-roadmap':rejectRoadmap();break;
+    case'remove-milestone':removeMilestone(parseInt(t.dataset.index));break;
+    case'remove-action':removeAction(parseInt(t.dataset.mi),parseInt(t.dataset.ai));break;
+    case'export-data':exportData();break;
+    case'wipe-data':wipeData();break;
+    case'sign-out':signOut();break;
+    case'ob-back':if(onboarding.step>1){onboarding.step--;render()}break;
+    case'ob-finish':finishOnboarding();break;
+  }
+});
+document.addEventListener('click',e=>{
+  const tp=e.target.closest('[data-tone]');
+  if(tp){onboarding.tone=tp.dataset.tone;document.querySelectorAll('[data-tone]').forEach(p=>p.classList.toggle('active',p.dataset.tone===onboarding.tone))}
+  const cp=e.target.closest('[data-cat]');
+  if(cp){onboarding.category=cp.dataset.cat;document.querySelectorAll('[data-cat]').forEach(p=>p.classList.toggle('active',p.dataset.cat===onboarding.category))}
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  const id=e.target.id;
+  if(id==='signup-form')handleSignup();
+  else if(id==='signin-form')handleSignin();
+  else if(id==='ob-step1')handleObStep1();
+  else if(id==='ob-step2')handleObStep2();
+  else if(id==='coach-form')handleSendCoach();
+});
+function handleSignup(){
+  const name=document.getElementById('signup-name').value.trim();
+  const email=document.getElementById('signup-email').value.trim().toLowerCase();
+  if(!name||!email){toast('Fill in both fields');return}
+  if(!email.includes('@')){toast('Enter a valid email');return}
+  const ex=loadFor(email);
+  if(ex){state=ex}else{state={profile:{email,name,timezone:'Asia/Dubai',tone:'direct',onboarded:false,createdAt:new Date().toISOString()},goals:[],milestones:[],actions:[],rituals:{},conversations:[],pendingRoadmap:null}}
+  setSession(email);save();
+  if(!state.profile.onboarded){startOnboarding()}else{currentScreen='home';render()}
+}
+function handleSignin(){
+  const email=document.getElementById('signin-email').value.trim().toLowerCase();
+  if(!email){toast('Enter your email');return}
+  const ex=loadFor(email);
+  if(!ex){toast('No account with that email');return}
+  state=ex;setSession(email);
+  if(!state.profile.onboarded){startOnboarding();return}
+  currentScreen='home';render();
+}
+function handleObStep1(){
+  const name=document.getElementById('ob-name').value.trim();
+  const tz=document.getElementById('ob-timezone').value;
+  if(!name){toast('Add your name');return}
+  onboarding.name=name;onboarding.timezone=tz;onboarding.step=2;render();
+}
+function handleObStep2(){
+  const goal=document.getElementById('ob-goal').value.trim();
+  const deadline=document.getElementById('ob-deadline').value;
+  const minutes=parseInt(document.getElementById('ob-minutes').value,10);
+  if(!goal){toast('Describe your goal');return}
+  onboarding.goal=goal;onboarding.deadline=deadline;onboarding.minutes=minutes;onboarding.step=3;render();
+}
+function handleSendCoach(){const inp=document.getElementById('chat-input');if(!inp)return;const t=inp.value.trim();if(!t)return;inp.value='';sendCoachMessage(t)}
+function startOnboarding(){
+  onboarding={step:1,name:state.profile.name,timezone:state.profile.timezone||'Asia/Dubai',tone:state.profile.tone||'direct',goal:'',category:'Business',deadline:(()=>{const d=new Date();d.setDate(d.getDate()+90);return d.toISOString().slice(0,10)})(),minutes:30};
+  currentScreen='onboarding';render();
+}
+function finishOnboarding(){
+  if(!onboarding.goal){toast('Go back and describe your goal');return}
+  state.profile.name=onboarding.name;state.profile.timezone=onboarding.timezone;state.profile.tone=onboarding.tone;state.profile.onboarded=true;
+  const goal={id:uid(),title:onboarding.goal,category:onboarding.category,deadline:onboarding.deadline,minutesPerDay:onboarding.minutes,createdAt:today(),status:'active'};
+  state.goals=[goal];state.milestones=[];state.actions=[];
+  state.conversations=[{id:uid(),stage:'clarify',messages:[{role:'ai',content:`Hi — I'm your MODE 369 coach. Your goal: **${goal.title}**.\n\nBefore I build your roadmap, I need to understand your starting point.\n\n**Where are you on this today?** Beginner, some experience, or already started?`,ts:Date.now()}]}];
+  save();currentScreen='coach';render();toast('Welcome to MODE 369');
+}
+function sendCoachMessage(text){
+  if(!state||!state.conversations[0])return;
+  const conv=state.conversations[0];
+  conv.messages.push({role:'user',content:text,ts:Date.now()});
+  const reply=generateCoachReply(text);
+  if(reply.type==='roadmap'){
+    state.pendingRoadmap=reply.roadmap;conv.stage='propose';
+    conv.messages.push({role:'ai',content:'I\'ve drafted your roadmap. Review and approve it — or remove anything that doesn\'t fit.',ts:Date.now()});
+    save();currentScreen='roadmap';render();
+  }else{
+    conv.messages.push({role:'ai',content:reply.text,ts:Date.now()});
+    save();render();
+  }
+}
+function toggleAction(id){
+  if(!state)return;const a=state.actions.find(x=>x.id===id);if(!a)return;
+  a.status=a.status==='done'?'pending':'done';
+  a.completedAt=a.status==='done'?new Date().toISOString():null;
+  save();toast(a.status==='done'?'Action complete ✓':'Marked pending');render();
+}
+function toggleMilestone(id){
+  if(!state)return;const m=state.milestones.find(x=>x.id===id);if(!m)return;
+  m.status=m.status==='done'?'pending':'done';
+  if(m.status==='done'){state.actions.filter(a=>a.milestoneId===id).forEach(a=>{a.status='done';a.completedAt=new Date().toISOString()})}
+  save();render();
+}
+function tapRitual(phase){
+  if(!state)return;const k=today();
+  if(!state.rituals[k]){state.rituals[k]={morning:{done:0,target:3},afternoon:{done:0,target:6},evening:{done:0,target:9}}}
+  const r=state.rituals[k][phase];
+  if(r.done>=r.target){toast('Already complete');return}
+  r.done++;save();
+  if(r.done===r.target)toast('Session complete ✓');
+  render();
+}
+function approveRoadmap(){
+  if(!state.pendingRoadmap||!state.goals[0])return;
+  const goal=state.goals[0],p=state.pendingRoadmap;
+  if(p.milestones.length===0){toast('Add at least one milestone');return}
+  const start=today();
+  p.milestones.forEach((m,mi)=>{
+    const mid=uid();
+    state.milestones.push({id:mid,goalId:goal.id,title:m.title,dueDate:m.target_date,why:m.why,status:'pending',order:mi});
+    const cnt=m.actions.length;
+    m.actions.forEach((a,ai)=>{
+      let sd=mi===0?addDays(start,ai):addDays(m.target_date,-(cnt-1-ai));
+      if(sd<start)sd=start;
+      state.actions.push({id:uid(),goalId:goal.id,milestoneId:mid,title:a.title,effortMinutes:a.effort_minutes||20,scheduledDate:sd,status:'pending',completedAt:null});
+    });
+  });
+  state.pendingRoadmap=null;
+  state.conversations[0].stage='active';
+  state.conversations[0].messages.push({role:'ai',content:'Roadmap approved. Your first actions are on the Home screen. Let\'s move.',ts:Date.now()});
+  save();currentScreen='home';render();toast('Roadmap approved');
+}
+function rejectRoadmap(){
+  if(!state)return;
+  state.pendingRoadmap=null;
+  state.conversations[0].stage='clarify';
+  state.conversations[0].messages.push({role:'ai',content:'Understood — tell me what to change and I\'ll regenerate the plan.',ts:Date.now()});
+  save();currentScreen='coach';render();
+}
+function removeMilestone(i){if(!state.pendingRoadmap)return;state.pendingRoadmap.milestones.splice(i,1);save();render()}
+function removeAction(mi,ai){if(!state.pendingRoadmap)return;state.pendingRoadmap.milestones[mi].actions.splice(ai,1);save();render()}
+function exportData(){if(!state)return;const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mode369-export-'+Date.now()+'.json';a.click()}
+function wipeData(){if(!confirm('Delete all your data? This cannot be undone.'))return;if(state&&state.profile.email){try{localStorage.removeItem(USER_KEY(state.profile.email))}catch{}}clearSession();state=null;currentScreen='welcome';render()}
+function signOut(){clearSession();state=null;currentScreen='welcome';render()}
+function boot(){
+  const e=getSession();
+  if(e){const ex=loadFor(e);if(ex){state=ex;if(!state.profile.onboarded){startOnboarding();return}currentScreen='home';render();return}}
+  currentScreen='welcome';render();
+}
+boot();
+</script>
+</body>
+</html>
