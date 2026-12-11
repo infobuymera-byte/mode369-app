@@ -1,3 +1,5 @@
+import OpenAI from 'openai';
+
 const MASTER_PROMPT = `You are MODE 369, a practical AI achievement coach for ambitious founders.
 
 COACHING CYCLE (never skip stages):
@@ -57,32 +59,23 @@ const ROADMAP_FN = {
 };
 
 function resp(status, body) {
-  return {
-    statusCode: status,
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  };
+  return Response.json(body, { status });
 }
 
-exports.handler = async (event) => {
-  if (event.httpMethod !== 'POST') return resp(405, { error: 'method' });
+const openai = new OpenAI();
+
+export default async (req) => {
+  if (req.method !== 'POST') return resp(405, { error: 'method' });
 
   let body;
-  try { body = JSON.parse(event.body || '{}'); } catch { return resp(400, { error: 'bad body' }); }
+  try { body = await req.json(); } catch { return resp(400, { error: 'bad body' }); }
 
-  const { messages, goal, stage } = body;
+  const { messages, goal, stage } = body || {};
   if (!Array.isArray(messages)) return resp(400, { error: 'bad body' });
 
-  const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) return resp(500, { error: 'OPENAI_API_KEY missing' });
-
-  const r = await fetch('https://api.openai.com/v1/chat/completions', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
+  let data;
+  try {
+    data = await openai.chat.completions.create({
       model: 'gpt-4o-mini',
       temperature: 0.4,
       tools: [{ type: 'function', function: ROADMAP_FN }],
@@ -92,15 +85,11 @@ exports.handler = async (event) => {
         { role: 'system', content: `Stage: ${stage || 'clarify'}. Goal context: ${JSON.stringify(goal || {})}` },
         ...messages.slice(-20),
       ],
-    }),
-  });
-
-  if (!r.ok) {
-    const errText = await r.text().catch(() => '');
-    return resp(502, { error: 'ai unavailable', detail: errText.slice(0, 200) });
+    });
+  } catch (err) {
+    return resp(502, { error: 'ai unavailable', detail: String(err?.message || '').slice(0, 200) });
   }
 
-  const data = await r.json();
   const choice = data.choices?.[0]?.message;
 
   if (choice?.tool_calls?.[0]?.function) {
