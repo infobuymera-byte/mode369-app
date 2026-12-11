@@ -1447,7 +1447,7 @@ function exportData() {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'mode369-export-' + Date.now() + '.json';
+  a.download = 'Mode369-export-' + Date.now() + '.json';
   a.click();
 }
 
